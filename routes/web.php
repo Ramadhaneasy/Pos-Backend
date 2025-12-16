@@ -1,29 +1,59 @@
 <?php
 
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\OrderController;
 use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
 | Web Routes
 |--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "web" middleware group. Make something great!
-|
 */
 
 Route::get('/', function () {
     return view('pages.auth.login');
 });
 
-// Route::middleware(['auth'])->group(function () {
-//     Route::get('home', function () {
-//         return view('pages.dashboard');
-//     })->name('home');
+// SEMUA HARUS LOGIN
+Route::middleware(['auth'])->group(function () {
 
-//     Route::resource('user', UserController::class);
-//     Route::resource('product', \App\Http\Controllers\ProductController::class);
-//     Route::resource('order', \App\Http\Controllers\OrderController::class);
-// });
+    /**
+     * DASHBOARD
+     * /home = General Dashboard
+     */
+    Route::get('/home', function () {
+        return view('pages.dashboard');
+    })->name('home');
+
+    /**
+     * ALIAS:
+     * supaya menu "General Dashboard"
+     * tetap bisa diarahkan ke /home
+     */
+    Route::get('/dashboard-general-dashboard', function () {
+        return redirect()->route('home');
+    });
+
+    /**
+     * PROFILE
+     */
+    Route::get('/profile', function () {
+        return view('profile.index');
+    })->name('profile');
+
+    Route::get('/profile/activities', function () {
+        return view('profile.activities');
+    })->name('profile.activities');
+
+    Route::get('/profile/settings', function () {
+        return view('profile.settings');
+    })->name('profile.settings');
+
+    /**
+     * RESOURCE
+     */
+    Route::resource('user', UserController::class);
+    Route::resource('product', ProductController::class);
+    Route::resource('order', OrderController::class);
+});
