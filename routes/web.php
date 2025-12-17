@@ -15,29 +15,29 @@ Route::get('/', function () {
     return view('pages.auth.login');
 });
 
-// SEMUA HARUS LOGIN
+// SEMUA ROUTE DI BAWAH INI WAJIB LOGIN
 Route::middleware(['auth'])->group(function () {
 
-    /**
-     * DASHBOARD
-     * /home = General Dashboard
-     */
+    /*
+    |--------------------------------------------------------------------------
+    | DASHBOARD
+    |--------------------------------------------------------------------------
+    | General Dashboard diarahkan ke /home
+    */
     Route::get('/home', function () {
         return view('pages.dashboard');
     })->name('home');
 
-    /**
-     * ALIAS:
-     * supaya menu "General Dashboard"
-     * tetap bisa diarahkan ke /home
-     */
+    // Alias untuk menu lama di sidebar
     Route::get('/dashboard-general-dashboard', function () {
         return redirect()->route('home');
-    });
+    })->name('dashboard.general');
 
-    /**
-     * PROFILE
-     */
+    /*
+    |--------------------------------------------------------------------------
+    | PROFILE
+    |--------------------------------------------------------------------------
+    */
     Route::get('/profile', function () {
         return view('profile.index');
     })->name('profile');
@@ -50,9 +50,11 @@ Route::middleware(['auth'])->group(function () {
         return view('profile.settings');
     })->name('profile.settings');
 
-    /**
-     * RESOURCE
-     */
+    /*
+    |--------------------------------------------------------------------------
+    | RESOURCE
+    |--------------------------------------------------------------------------
+    */
     Route::resource('user', UserController::class);
     Route::resource('product', ProductController::class);
     Route::resource('order', OrderController::class);

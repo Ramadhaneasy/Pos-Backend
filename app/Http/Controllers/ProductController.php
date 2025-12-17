@@ -36,11 +36,9 @@ class ProductController extends Controller
             'image'    => 'required|image|mimes:png,jpg,jpeg|max:2048',
         ]);
 
-        // upload file
         $filename = time() . '.' . $request->image->extension();
         $request->file('image')->storeAs('public/products', $filename);
 
-        // save to db
         $product = new Product();
         $product->name = $request->name;
         $product->price = (int) $request->price;
@@ -75,14 +73,11 @@ class ProductController extends Controller
         $product->stock = (int) $request->stock;
         $product->category = $request->category;
 
-        // jika ada upload gambar baru
         if ($request->hasFile('image')) {
-            // hapus gambar lama
             if ($product->image && Storage::exists('public/products/' . $product->image)) {
                 Storage::delete('public/products/' . $product->image);
             }
 
-            // simpan gambar baru
             $filename = time() . '.' . $request->image->extension();
             $request->file('image')->storeAs('public/products', $filename);
             $product->image = $filename;
@@ -97,7 +92,6 @@ class ProductController extends Controller
     {
         $product = Product::findOrFail($id);
 
-        // hapus file gambar juga
         if ($product->image && Storage::exists('public/products/' . $product->image)) {
             Storage::delete('public/products/' . $product->image);
         }
